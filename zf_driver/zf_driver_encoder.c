@@ -1,36 +1,36 @@
 /*********************************************************************************************************************
-* CH32V307VCT6 Opensourec Library ï¿½ï¿½ï¿½ï¿½CH32V307VCT6 ï¿½ï¿½Ô´ï¿½â£©ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Ú¹Ù·ï¿½ SDK ï¿½Ó¿ÚµÄµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½
-* Copyright (c) 2022 SEEKFREE ï¿½ï¿½É¿Æ¼ï¿½
+* CH32V307VCT6 Opensourec Library ¼´£¨CH32V307VCT6 ¿ªÔ´¿â£©ÊÇÒ»¸ö»ùÓÚ¹Ù·½ SDK ½Ó¿ÚµÄµÚÈý·½¿ªÔ´¿â
+* Copyright (c) 2022 SEEKFREE Öð·É¿Æ¼¼
 *
-* ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½CH32V307VCT6 ï¿½ï¿½Ô´ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½
+* ±¾ÎÄ¼þÊÇCH32V307VCT6 ¿ªÔ´¿âµÄÒ»²¿·Ö
 *
-* CH32V307VCT6 ï¿½ï¿½Ô´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-* ï¿½ï¿½ï¿½ï¿½ï¿½Ô¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½á·¢ï¿½ï¿½ï¿½ï¿½ GPLï¿½ï¿½GNU General Public Licenseï¿½ï¿½ï¿½ï¿½ GNUÍ¨ï¿½Ã¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-* ï¿½ï¿½ GPL ï¿½Äµï¿½3ï¿½æ£¨ï¿½ï¿½ GPL3.0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½Ä£ï¿½ï¿½ÎºÎºï¿½ï¿½ï¿½ï¿½Ä°æ±¾ï¿½ï¿½ï¿½ï¿½ï¿½Â·ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½Þ¸ï¿½ï¿½ï¿½
+* CH32V307VCT6 ¿ªÔ´¿â ÊÇÃâ·ÑÈí¼þ
+* Äú¿ÉÒÔ¸ù¾Ý×ÔÓÉÈí¼þ»ù½ð»á·¢²¼µÄ GPL£¨GNU General Public License£¬¼´ GNUÍ¨ÓÃ¹«¹²Ðí¿ÉÖ¤£©µÄÌõ¿î
+* ¼´ GPL µÄµÚ3°æ£¨¼´ GPL3.0£©»ò£¨ÄúÑ¡ÔñµÄ£©ÈÎºÎºóÀ´µÄ°æ±¾£¬ÖØÐÂ·¢²¼ºÍ/»òÐÞ¸ÄËü
 *
-* ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½Ï£ï¿½ï¿½ï¿½ï¿½ï¿½Ü·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎºÎµÄ±ï¿½Ö¤
-* ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô»ï¿½ï¿½Êºï¿½ï¿½Ø¶ï¿½ï¿½ï¿½Í¾ï¿½Ä±ï¿½Ö¤
-* ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ï¿½Î¼ï¿½ GPL
+* ±¾¿ªÔ´¿âµÄ·¢²¼ÊÇÏ£ÍûËüÄÜ·¢»Ó×÷ÓÃ£¬µ«²¢Î´¶ÔÆä×÷ÈÎºÎµÄ±£Ö¤
+* ÉõÖÁÃ»ÓÐÒþº¬µÄÊÊÏúÐÔ»òÊÊºÏÌØ¶¨ÓÃÍ¾µÄ±£Ö¤
+* ¸ü¶àÏ¸½ÚÇë²Î¼û GPL
 *
-* ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½Í¬Ê±ï¿½Õµï¿½Ò»ï¿½ï¿½ GPL ï¿½Ä¸ï¿½ï¿½ï¿½
-* ï¿½ï¿½ï¿½Ã»ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½<https://www.gnu.org/licenses/>
+* ÄúÓ¦¸ÃÔÚÊÕµ½±¾¿ªÔ´¿âµÄÍ¬Ê±ÊÕµ½Ò»·Ý GPL µÄ¸±±¾
+* Èç¹ûÃ»ÓÐ£¬Çë²ÎÔÄ<https://www.gnu.org/licenses/>
 *
-* ï¿½ï¿½ï¿½ï¿½×¢ï¿½ï¿½ï¿½ï¿½
-* ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ê¹ï¿½ï¿½ GPL3.0 ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½Ö¤Ð­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½Ä°æ±¾
-* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¢ï¿½Ä°ï¿½ï¿½ï¿½ libraries/doc ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Âµï¿½ GPL3_permission_statement.txt ï¿½Ä¼ï¿½ï¿½ï¿½
-* ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ libraries ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Âµï¿½ LICENSE ï¿½Ä¼ï¿½
-* ï¿½ï¿½Ó­ï¿½ï¿½Î»Ê¹ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ë±£ï¿½ï¿½ï¿½ï¿½É¿Æ¼ï¿½ï¿½Ä°ï¿½È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+* ¶îÍâ×¢Ã÷£º
+* ±¾¿ªÔ´¿âÊ¹ÓÃ GPL3.0 ¿ªÔ´Ðí¿ÉÖ¤Ð­Òé ÒÔÉÏÐí¿ÉÉêÃ÷ÎªÒëÎÄ°æ±¾
+* Ðí¿ÉÉêÃ÷Ó¢ÎÄ°æÔÚ libraries/doc ÎÄ¼þ¼ÐÏÂµÄ GPL3_permission_statement.txt ÎÄ¼þÖÐ
+* Ðí¿ÉÖ¤¸±±¾ÔÚ libraries ÎÄ¼þ¼ÐÏÂ ¼´¸ÃÎÄ¼þ¼ÐÏÂµÄ LICENSE ÎÄ¼þ
+* »¶Ó­¸÷Î»Ê¹ÓÃ²¢´«²¥±¾³ÌÐò µ«ÐÞ¸ÄÄÚÈÝÊ±±ØÐë±£ÁôÖð·É¿Æ¼¼µÄ°æÈ¨ÉùÃ÷£¨¼´±¾ÉùÃ÷£©
 *
-* ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½          zf_driver_encoder
-* ï¿½ï¿½Ë¾ï¿½ï¿½ï¿½ï¿½          ï¿½É¶ï¿½ï¿½ï¿½É¿Æ¼ï¿½ï¿½ï¿½ï¿½Þ¹ï¿½Ë¾
-* ï¿½æ±¾ï¿½ï¿½Ï¢          ï¿½é¿´ libraries/doc ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ version ï¿½Ä¼ï¿½ ï¿½æ±¾Ëµï¿½ï¿½
-* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½          MounRiver Studio V1.8.1
-* ï¿½ï¿½ï¿½ï¿½Æ½Ì¨          CH32V307VCT6
-* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½          https://seekfree.taobao.com/
+* ÎÄ¼þÃû³Æ          zf_driver_encoder
+* ¹«Ë¾Ãû³Æ          ³É¶¼Öð·É¿Æ¼¼ÓÐÏÞ¹«Ë¾
+* °æ±¾ÐÅÏ¢          ²é¿´ libraries/doc ÎÄ¼þ¼ÐÄÚ version ÎÄ¼þ °æ±¾ËµÃ÷
+* ¿ª·¢»·¾³          MounRiver Studio V1.8.1
+* ÊÊÓÃÆ½Ì¨          CH32V307VCT6
+* µêÆÌÁ´½Ó          https://seekfree.taobao.com/
 *
-* ï¿½Þ¸Ä¼ï¿½Â¼
-* ï¿½ï¿½ï¿½ï¿½                                      ï¿½ï¿½ï¿½ï¿½                             ï¿½ï¿½×¢
-* 2022-09-15        ï¿½ï¿½W            first version
+* ÐÞ¸Ä¼ÇÂ¼
+* ÈÕÆÚ                                      ×÷Õß                             ±¸×¢
+* 2022-09-15        ´óW            first version
 ********************************************************************************************************************/
 
 #include "zf_driver_gpio.h"
@@ -42,41 +42,41 @@ static volatile uint8 encoder_dir_pin[10] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
                                             0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 
 //-------------------------------------------------------------------------------------------------------------------
-// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¡Öµ
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     timer_ch      ï¿½ï¿½Ê±ï¿½ï¿½Ã¶ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     void
-// ï¿½ï¿½×¢ï¿½ï¿½Ï¢
-// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½    encoder_get_count(TIM2_ENCOEDER)  // ï¿½ï¿½È¡ï¿½ï¿½Ê±ï¿½ï¿½2ï¿½Ä²É¼ï¿½ï¿½ï¿½ï¿½Ä±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// º¯Êý¼ò½é     ¶¨Ê±Æ÷±àÂëÆ÷½âÂëÈ¡Öµ
+// ²ÎÊýËµÃ÷     timer_ch      ¶¨Ê±Æ÷Ã¶¾ÙÌå
+// ·µ»Ø²ÎÊý     void
+// ±¸×¢ÐÅÏ¢
+// Ê¹ÓÃÊ¾Àý    encoder_get_count(TIM2_ENCOEDER)  // »ñÈ¡¶¨Ê±Æ÷2µÄ²É¼¯µ½µÄ±àÂëÆ÷Êý¾Ý
 //-------------------------------------------------------------------------------------------------------------------
 int16 encoder_get_count(encoder_index_enum encoder_n)
 {
-    uint16 raw = 0;
+    int16 result = 0;
     int16 return_value = 0;
     switch(encoder_n)
     {
-        case TIM1_ENCOEDER:  raw = TIM1->CNT;   break;
-        case TIM2_ENCOEDER:  raw = TIM2->CNT;   break;
-        case TIM3_ENCOEDER:  raw = TIM3->CNT;   break;
-        case TIM4_ENCOEDER:  raw = TIM4->CNT;   break;
-        case TIM5_ENCOEDER:  raw = TIM5->CNT;   break;
-        case TIM8_ENCOEDER:  raw = TIM8->CNT;   break;
-        case TIM9_ENCOEDER:  raw = TIM9->CNT;   break;
-        case TIM10_ENCOEDER: raw = TIM10->CNT;  break;
-        default:             raw = 0;                 break;
+        case TIM1_ENCOEDER:  result = TIM1->CNT;   break;
+        case TIM2_ENCOEDER:  result = TIM2->CNT;   break;
+        case TIM3_ENCOEDER:  result = TIM3->CNT;   break;
+        case TIM4_ENCOEDER:  result = TIM4->CNT;   break;
+        case TIM5_ENCOEDER:  result = TIM5->CNT;   break;
+        case TIM8_ENCOEDER:  result = TIM8->CNT;   break;
+        case TIM9_ENCOEDER:  result = TIM9->CNT;   break;
+        case TIM10_ENCOEDER: result = TIM10->CNT;  break;
+        default:             result = 0;                 break;
     }
     if(0xFF == encoder_dir_pin[encoder_n])
     {
-        return_value = (int16)raw;
+        return_value = result;
     }
     else
     {
         if(!gpio_get_level((gpio_pin_enum)encoder_dir_pin[encoder_n]))
         {
-            return_value = -(int16)raw;
+            return_value = -result;
         }
 		else
 		{
-			return_value = (int16)raw;
+			return_value = result;
 		}
     }
 
@@ -84,11 +84,11 @@ int16 encoder_get_count(encoder_index_enum encoder_n)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     timer_ch      ï¿½ï¿½Ê±ï¿½ï¿½Ã¶ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     void
-// ï¿½ï¿½×¢ï¿½ï¿½Ï¢
-// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½    encoder_clear_count(TIM1_ENCOEDER)  //ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½1ï¿½É¼ï¿½ï¿½ï¿½ï¿½Ä±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// º¯Êý¼ò½é     ¶¨Ê±Æ÷µÄ¼ÆÊýÆ÷Çå¿Õ
+// ²ÎÊýËµÃ÷     timer_ch      ¶¨Ê±Æ÷Ã¶¾ÙÌå
+// ·µ»Ø²ÎÊý     void
+// ±¸×¢ÐÅÏ¢
+// Ê¹ÓÃÊ¾Àý    encoder_clear_count(TIM1_ENCOEDER)  //Çå³ý¶¨Ê±Æ÷1²É¼¯µ½µÄ±àÂëÆ÷Êý¾Ý
 //-------------------------------------------------------------------------------------------------------------------
 void encoder_clear_count(encoder_index_enum encoder_n)
 {
@@ -107,34 +107,34 @@ void encoder_clear_count(encoder_index_enum encoder_n)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     timer_ch      ï¿½ï¿½Ê±ï¿½ï¿½Ã¶ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     phaseA      Í¨ï¿½ï¿½Aï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     phaseB      Í¨ï¿½ï¿½Bï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     void
-// ï¿½ï¿½×¢ï¿½ï¿½Ï¢    ï¿½Æ¼ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½    encoder_init_quad(TIM1_ENCOEDER, TIM1_CH1_ENCOEDER_E9, TIM1_CH2_ENCOEDER_E11)
-//          // Ê¹ï¿½Ã¶ï¿½Ê±ï¿½ï¿½1 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë£¬ Í¨ï¿½ï¿½1ï¿½ï¿½ï¿½Åºï¿½E9ï¿½ï¿½Í¨ï¿½ï¿½2ï¿½ï¿½ï¿½Åºï¿½E11
+// º¯Êý¼ò½é     ±àÂëÆ÷½âÂë³õÊ¼»¯
+// ²ÎÊýËµÃ÷     timer_ch      ¶¨Ê±Æ÷Ã¶¾ÙÌå
+// ²ÎÊýËµÃ÷     phaseA      Í¨µÀAÒÔ¼°Òý½Å
+// ²ÎÊýËµÃ÷     phaseB      Í¨µÀBÒÔ¼°Òý½Å
+// ·µ»Ø²ÎÊý     void
+// ±¸×¢ÐÅÏ¢    ÍÆ¼öÊ¹ÓÃÕý½»½âÂë±àÂëÆ÷¡£
+// Ê¹ÓÃÊ¾Àý    encoder_init_quad(TIM1_ENCOEDER, TIM1_CH1_ENCOEDER_E9, TIM1_CH2_ENCOEDER_E11)
+//          // Ê¹ÓÃ¶¨Ê±Æ÷1 ×öÕý½»±àÂëÆ÷½âÂë£¬ Í¨µÀ1Òý½ÅºÅE9£¬Í¨µÀ2Òý½ÅºÅE11
 //-------------------------------------------------------------------------------------------------------------------
 void encoder_quad_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pin, encoder_channel_enum ch2_pin)
 {
     uint32 register_temp = 0;
     TIM_TypeDef *tim_index;
 
-    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-    // ï¿½ï¿½È¥ï¿½é¿´ï¿½ï¿½ï¿½ï¿½Ê²Ã´ï¿½Ø·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-    // ï¿½ï¿½ï¿½ï¿½ï¿½Ç¼ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½Ê¹ï¿½Ã¶ï¿½Ê±ï¿½ï¿½
-    // ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ TIM1_PWM È»ï¿½ï¿½ï¿½Ö³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ TIM1_ENCODER ï¿½ï¿½ï¿½ï¿½ï¿½Ã·ï¿½ï¿½Ç²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
+    // ¾ÍÈ¥²é¿´ÄãÔÚÊ²Ã´µØ·½µ÷ÓÃÕâ¸öº¯Êý ¼ì²éÄãµÄ´«Èë²ÎÊý
+    // ÕâÀïÊÇ¼ì²éÊÇ·ñÓÐÖØ¸´Ê¹ÓÃ¶¨Ê±Æ÷
+    // ±ÈÈç³õÊ¼»¯ÁË TIM1_PWM È»ºóÓÖ³õÊ¼»¯³É TIM1_ENCODER ÕâÖÖÓÃ·¨ÊÇ²»ÔÊÐíµÄ
     zf_assert(timer_funciton_check((timer_index_enum)encoder_n, TIMER_FUNCTION_ENCODER));
-    zf_assert((ch1_pin >> 12) == (encoder_n));                                  // ch1_pin ï¿½ï¿½ ch2_pin ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ encoder_n Æ¥ï¿½ï¿½
-    zf_assert((ch2_pin >> 12) == (encoder_n));                                  // ch1_pin ï¿½ï¿½ ch2_pin ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ encoder_n Æ¥ï¿½ï¿½
+    zf_assert((ch1_pin >> 12) == (encoder_n));                                  // ch1_pin Óë ch2_pin ±ØÐëÓë encoder_n Æ¥Åä
+    zf_assert((ch2_pin >> 12) == (encoder_n));                                  // ch1_pin Óë ch2_pin ±ØÐëÓë encoder_n Æ¥Åä
 
-    timer_clock_enable(encoder_n);                                              // ï¿½ï¿½Ê±ï¿½ï¿½Ê±ï¿½ï¿½Ê¹ï¿½ï¿½
+    timer_clock_enable(encoder_n);                                              // ¶¨Ê±Æ÷Ê±ÖÓÊ¹ÄÜ
 
-    gpio_init((gpio_pin_enum)(ch1_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-    gpio_init((gpio_pin_enum)(ch2_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    gpio_init((gpio_pin_enum)(ch1_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ³õÊ¼»¯Òý½Å
+    gpio_init((gpio_pin_enum)(ch2_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ³õÊ¼»¯Òý½Å
 
-    //encoder_dir_pin[encoder_n] = (ch1_pin &0xFF);                               // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÅºÅ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    //encoder_dir_pin[encoder_n] = (ch1_pin &0xFF);                               // ½«·½ÏòÒý½ÅºÅ´æÈëÊý×éÖÐ
 
     switch(encoder_n)
     {
@@ -149,7 +149,7 @@ void encoder_quad_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pi
         default: register_temp = 1;
     }
 
-    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¹ï¿½ï¿½ï¿½
+    // ¿ªÆô¸´ÓÃ¹¦ÄÜ
     if((ch1_pin >> 8) == 0x03)      GPIO_PinRemapConfig(GPIO_FullRemap_TIM1,        ENABLE);
     else if((ch1_pin >> 8) == 0x11) GPIO_PinRemapConfig(GPIO_PartialRemap1_TIM2,    ENABLE);
     else if((ch1_pin >> 8) == 0x22) GPIO_PinRemapConfig(GPIO_PartialRemap_TIM3,     ENABLE);
@@ -162,25 +162,25 @@ void encoder_quad_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pi
 
     if(!register_temp)
     {
-        RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);                // Ê¹ï¿½ï¿½AFIOï¿½ï¿½ï¿½Ã¹ï¿½ï¿½ï¿½Ä£ï¿½ï¿½Ê±ï¿½ï¿½
+        RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);                // Ê¹ÄÜAFIO¸´ÓÃ¹¦ÄÜÄ£¿éÊ±ÖÓ
         TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure = {0};
         TIM_TimeBaseStructInit(&TIM_TimeBaseStructure);
-        TIM_TimeBaseStructure.TIM_Prescaler = 0;                            // Ô¤ï¿½ï¿½Æµï¿½ï¿½
-        TIM_TimeBaseStructure.TIM_Period = 0xFFFF;                          // ï¿½è¶¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½×°Öµ
-        TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;             // Ñ¡ï¿½ï¿½Ê±ï¿½Ó·ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµ
-        TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;         // TIMï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½
-        TIM_TimeBaseStructure.TIM_RepetitionCounter = 0;                    // ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-        TIM_TimeBaseInit(tim_index, &TIM_TimeBaseStructure);                // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½á¹¹ï¿½ï¿½
-        TIM_ITRxExternalClockConfig(tim_index, TIM_TS_TI2FP2);              // ï¿½ï¿½ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò²»»ï¿½ï¿½ï¿½ï¿½
-        TIM_Cmd(tim_index, ENABLE);                                         // ï¿½ï¿½Ê±ï¿½ï¿½Ê¹ï¿½ï¿½
+        TIM_TimeBaseStructure.TIM_Prescaler = 0;                            // Ô¤·ÖÆµÆ÷
+        TIM_TimeBaseStructure.TIM_Period = 0xFFFF;                          // Éè¶¨¼ÆÊýÆ÷×Ô¶¯ÖØ×°Öµ
+        TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;             // Ñ¡ÔñÊ±ÖÓ·ÖÆµ£º²»·ÖÆµ
+        TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;         // TIMÏòÉÏ¼ÆÊý
+        TIM_TimeBaseStructure.TIM_RepetitionCounter = 0;                    // ÖØ¸´¼ÆÊýÆ÷
+        TIM_TimeBaseInit(tim_index, &TIM_TimeBaseStructure);                // ³õÊ¼»¯½á¹¹Ìå
+        TIM_ITRxExternalClockConfig(tim_index, TIM_TS_TI2FP2);              // ÅäÖÃÍâ²¿´¥·¢£¬·ñÔò²»»á¼ÆÊý
+        TIM_Cmd(tim_index, ENABLE);                                         // ¶¨Ê±Æ÷Ê¹ÄÜ
 
         TIM_EncoderInterfaceConfig(
                 tim_index,
                 TIM_EncoderMode_TI2 ,
                 TIM_ICPolarity_Rising,
-                TIM_ICPolarity_Rising);                                     // Ê¹ï¿½Ã±ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½, T2ï¿½ï¿½ï¿½ï¿½ ,T1ï¿½Ð¶Ï·ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½
+                TIM_ICPolarity_Rising);                                     // Ê¹ÓÃ±àÂëÆ÷Ä£Ê½, T2¼ÆÊý ,T1ÅÐ¶Ï·½Ïò, ÉÏÉýÑØ¼ÆÊý
 
-        TIM_Cmd(tim_index, ENABLE);                                         // ï¿½ï¿½Ê±ï¿½ï¿½Ê¹ï¿½ï¿½
+        TIM_Cmd(tim_index, ENABLE);                                         // ¶¨Ê±Æ÷Ê¹ÄÜ
 
     }
 
@@ -188,34 +188,34 @@ void encoder_quad_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pi
 
 
 //-------------------------------------------------------------------------------------------------------------------
-// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     timer_ch        ï¿½ï¿½Ê±ï¿½ï¿½Ã¶ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     phaseA          Í¨ï¿½ï¿½Aï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     phaseB          Í¨ï¿½ï¿½Bï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½
-// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     void
-//          ï¿½Æ¼ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½      encoder_init_dir(TIM1_ENCOEDER, TIM1_CH1_ENCOEDER_E9, TIM1_CH2_ENCOEDER_E11)
-//                              // Ê¹ï¿½Ã¶ï¿½Ê±ï¿½ï¿½1 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë£¬ Í¨ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½ï¿½ï¿½ï¿½ï¿½E9ï¿½ï¿½Í¨ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½ï¿½ï¿½ï¿½ï¿½E11
+// º¯Êý¼ò½é     ±àÂëÆ÷½âÂë³õÊ¼»¯
+// ²ÎÊýËµÃ÷     timer_ch        ¶¨Ê±Æ÷Ã¶¾ÙÌå
+// ²ÎÊýËµÃ÷     phaseA          Í¨µÀAÒÔ¼°Òý½Å
+// ²ÎÊýËµÃ÷     phaseB          Í¨µÀBÒÔ¼°Òý½Å
+// ·µ»Ø²ÎÊý     void
+//          ÍÆ¼öÊ¹ÓÃÕý½»½âÂë±àÂëÆ÷¡£
+// Ê¹ÓÃÊ¾Àý      encoder_init_dir(TIM1_ENCOEDER, TIM1_CH1_ENCOEDER_E9, TIM1_CH2_ENCOEDER_E11)
+//                              // Ê¹ÓÃ¶¨Ê±Æ÷1 ×ö´ø·½ÏòµÄ±àÂëÆ÷½âÂë£¬ Í¨µÀ1·½ÏòÐÅºÅÒý½ÅE9£¬Í¨µÀ2Âö³åÐÅºÅÒý½ÅE11
 //-------------------------------------------------------------------------------------------------------------------
 void encoder_dir_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pin, encoder_channel_enum ch2_pin)
 {
     uint32 register_temp = 0;
     TIM_TypeDef *tim_index;
 
-    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-    // ï¿½ï¿½È¥ï¿½é¿´ï¿½ï¿½ï¿½ï¿½Ê²Ã´ï¿½Ø·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-    // ï¿½ï¿½ï¿½ï¿½ï¿½Ç¼ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½Ê¹ï¿½Ã¶ï¿½Ê±ï¿½ï¿½
-    // ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ TIM1_PWM È»ï¿½ï¿½ï¿½Ö³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ TIM1_ENCODER ï¿½ï¿½ï¿½ï¿½ï¿½Ã·ï¿½ï¿½Ç²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
+    // ¾ÍÈ¥²é¿´ÄãÔÚÊ²Ã´µØ·½µ÷ÓÃÕâ¸öº¯Êý ¼ì²éÄãµÄ´«Èë²ÎÊý
+    // ÕâÀïÊÇ¼ì²éÊÇ·ñÓÐÖØ¸´Ê¹ÓÃ¶¨Ê±Æ÷
+    // ±ÈÈç³õÊ¼»¯ÁË TIM1_PWM È»ºóÓÖ³õÊ¼»¯³É TIM1_ENCODER ÕâÖÖÓÃ·¨ÊÇ²»ÔÊÐíµÄ
     zf_assert(timer_funciton_check((timer_index_enum)encoder_n, TIMER_FUNCTION_ENCODER));
-    zf_assert((ch1_pin & (encoder_n << 12)) == (encoder_n << 12));              // ch1_pin ï¿½ï¿½ ch2_pin ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ encoder_n Æ¥ï¿½ï¿½
-    zf_assert((ch2_pin & (encoder_n << 12)) == (encoder_n << 12));              // ch1_pin ï¿½ï¿½ ch2_pin ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ encoder_n Æ¥ï¿½ï¿½
+    zf_assert((ch1_pin & (encoder_n << 12)) == (encoder_n << 12));              // ch1_pin Óë ch2_pin ±ØÐëÓë encoder_n Æ¥Åä
+    zf_assert((ch2_pin & (encoder_n << 12)) == (encoder_n << 12));              // ch1_pin Óë ch2_pin ±ØÐëÓë encoder_n Æ¥Åä
 
-    timer_clock_enable(encoder_n);                                              // ï¿½ï¿½Ê±ï¿½ï¿½Ê±ï¿½ï¿½Ê¹ï¿½ï¿½
+    timer_clock_enable(encoder_n);                                              // ¶¨Ê±Æ÷Ê±ÖÓÊ¹ÄÜ
 
-    gpio_init((gpio_pin_enum)(ch1_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-    gpio_init((gpio_pin_enum)(ch2_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    gpio_init((gpio_pin_enum)(ch1_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ³õÊ¼»¯Òý½Å
+    gpio_init((gpio_pin_enum)(ch2_pin & 0xFF), GPI, 0, GPI_PULL_UP);            // ³õÊ¼»¯Òý½Å
 
-    encoder_dir_pin[encoder_n] = (ch1_pin &0xFF);                               // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÅºÅ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    encoder_dir_pin[encoder_n] = (ch1_pin &0xFF);                               // ½«·½ÏòÒý½ÅºÅ´æÈëÊý×éÖÐ
 
     switch(encoder_n)
     {
@@ -230,9 +230,9 @@ void encoder_dir_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pin
         default: register_temp = 1;
     }
 
-    RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);                // Ê¹ï¿½ï¿½AFIOï¿½ï¿½ï¿½Ã¹ï¿½ï¿½ï¿½Ä£ï¿½ï¿½Ê±ï¿½ï¿½
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);                // Ê¹ÄÜAFIO¸´ÓÃ¹¦ÄÜÄ£¿éÊ±ÖÓ
 
-    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¹ï¿½ï¿½ï¿½
+    // ¿ªÆô¸´ÓÃ¹¦ÄÜ
     if((ch1_pin >> 8) == 0x03)      GPIO_PinRemapConfig(GPIO_FullRemap_TIM1,        ENABLE);
     else if((ch1_pin >> 8) == 0x11) GPIO_PinRemapConfig(GPIO_PartialRemap1_TIM2,    ENABLE);
     else if((ch1_pin >> 8) == 0x22) GPIO_PinRemapConfig(GPIO_PartialRemap_TIM3,     ENABLE);
@@ -247,15 +247,15 @@ void encoder_dir_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pin
     {
         TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure = {0};
         TIM_TimeBaseStructInit(&TIM_TimeBaseStructure);
-        TIM_TimeBaseStructure.TIM_Prescaler = 0;                            // Ô¤ï¿½ï¿½Æµï¿½ï¿½
-        TIM_TimeBaseStructure.TIM_Period = 0xFFFF;                          // ï¿½è¶¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½×°Öµ
-        TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;             // Ñ¡ï¿½ï¿½Ê±ï¿½Ó·ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµ
-        TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;         // TIMï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½
-        TIM_TimeBaseStructure.TIM_RepetitionCounter = 0;                    // ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-        TIM_TimeBaseInit(tim_index, &TIM_TimeBaseStructure);                // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½á¹¹ï¿½ï¿½
-        TIM_ITRxExternalClockConfig(tim_index, TIM_TS_TI2FP2);              // ï¿½ï¿½ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò²»»ï¿½ï¿½ï¿½ï¿½
-		TIM_ETRConfig(tim_index, TIM_ExtTRGPSC_OFF, TIM_ExtTRGPolarity_NonInverted, 15);	// ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½Fsampling=Fdts/32ï¿½ï¿½N=8ï¿½ï¿½
-		TIM_Cmd(tim_index, ENABLE);                                         // ï¿½ï¿½Ê±ï¿½ï¿½Ê¹ï¿½ï¿½
+        TIM_TimeBaseStructure.TIM_Prescaler = 0;                            // Ô¤·ÖÆµÆ÷
+        TIM_TimeBaseStructure.TIM_Period = 0xFFFF;                          // Éè¶¨¼ÆÊýÆ÷×Ô¶¯ÖØ×°Öµ
+        TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;             // Ñ¡ÔñÊ±ÖÓ·ÖÆµ£º²»·ÖÆµ
+        TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;         // TIMÏòÉÏ¼ÆÊý
+        TIM_TimeBaseStructure.TIM_RepetitionCounter = 0;                    // ÖØ¸´¼ÆÊýÆ÷
+        TIM_TimeBaseInit(tim_index, &TIM_TimeBaseStructure);                // ³õÊ¼»¯½á¹¹Ìå
+        TIM_ITRxExternalClockConfig(tim_index, TIM_TS_TI2FP2);              // ÅäÖÃÍâ²¿´¥·¢£¬·ñÔò²»»á¼ÆÊý
+		TIM_ETRConfig(tim_index, TIM_ExtTRGPSC_OFF, TIM_ExtTRGPolarity_NonInverted, 15);	// ²ÉÑùÆµÂÊFsampling=Fdts/32£¬N=8£»
+		TIM_Cmd(tim_index, ENABLE);                                         // ¶¨Ê±Æ÷Ê¹ÄÜ
     }
 }
 
