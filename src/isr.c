@@ -34,6 +34,7 @@
 ********************************************************************************************************************/
 
 #include "zf_common_headfile.h"
+#include "motor/motor.h"
 void NMI_Handler(void)       __attribute__((interrupt()));
 void HardFault_Handler(void) __attribute__((interrupt()));
 
@@ -302,9 +303,8 @@ void TIM3_IRQHandler(void)
 {
     if(TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
     {
-        TIM_ClearITPendingBit(TIM3, TIM_IT_Update );
-        extern void isr(void);
-        isr();
+        TIM_ClearITPendingBit(TIM3, TIM_IT_Update);
+        Motor_Control_ISR();
     }
 }
 

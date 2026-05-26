@@ -10,6 +10,7 @@ srcDirs:
   - zf_components
   - zf_device
   - zf_driver
+  - src/motor
 virtualFolder:
   name: <virtual_root>
   files:
@@ -34,6 +35,7 @@ targets:
         - sdk/Ld
         - sdk/Peripheral
         - sdk/Startup
+        - src/motor
       libList: []
     excludeList:
       - Startup/startup_ch32v30x_D8.S
