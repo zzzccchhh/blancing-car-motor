@@ -2,7 +2,7 @@
 
 /* ===================== 全局变量定义 ===================== */
 volatile int16_t last_counter_value = 0;
-volatile float target_rpm = 50.0f;         // 目标输出轴转速
+volatile float target_rpm = 300.0f;         // 目标输出轴转速
 volatile float target_rpm_slew = 50.0f;    // 斜率控制过渡目标转速
 volatile float measured_rpm = 0.0f;        // 当前电机实际转速
 volatile uint16_t pwm_compare = 0;
@@ -12,8 +12,8 @@ volatile uint8_t report_flag = 0;
 AvgFilter_t speed_filter = {0};
 
 PID_t motor_pid = {
-    .kp = 30.0f,
-    .ki = 600.0f,
+    .kp = 10.0f,
+    .ki = 200.0f,
     .kd = 0.5f,
     .integral = 0.0f,
     .prev_error = 0.0f,
@@ -148,7 +148,7 @@ void Motor_Control_ISR(void)
     int16_t delta = current_count - last_counter_value;
     last_counter_value = current_count;
 
-    float motor_rpm = (float)delta * 6000.0f / (float)PPR;
+    float motor_rpm = (float)delta * 6000.0f / (float)PULSE_PER_REV;
     float raw_output_rpm = motor_rpm / GEAR_RATIO;
 
     if (raw_output_rpm > MAX_VALID_RPM || raw_output_rpm < -MAX_VALID_RPM)

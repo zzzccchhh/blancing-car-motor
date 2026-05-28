@@ -5,7 +5,9 @@
 
 /* ===================== 宏定义 ===================== */
 #define PPR                 13U         // 编码器每转脉冲数
-#define GEAR_RATIO          20.0f       // 减速比
+#define ENCODER_MULTIPLIER  2U          // 编码器模式2 双边沿计数 = 2倍频
+#define PULSE_PER_REV       (PPR * ENCODER_MULTIPLIER)  // 电机轴每转硬件脉冲数
+#define GEAR_RATIO          28.0f       // 减速比
 #define CONTROL_PERIOD_MS   10U         // PID控制周期
 #define CONTROL_PERIOD_S    0.01f
 #define PWM_PERIOD          7199U       // PWM占空比寄存器上限  7199 -> 20khz
