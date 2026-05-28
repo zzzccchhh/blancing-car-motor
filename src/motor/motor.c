@@ -3,8 +3,8 @@
 /* ===================== 电机实例定义 ===================== */
 Motor_t motor1 = {
     .last_counter_value = 0,           // 编码器上次计数值，用于计算脉冲增量
-    .target_rpm = 300.0f,               // 目标输出轴转速 (RPM)
-    .target_rpm_slew = 50.0f,          // 经斜率限制后的过渡目标转速
+    .target_rpm = 0.0f,                 // 目标输出轴转速 (RPM)
+    .target_rpm_slew = 0.0f,           // 经斜率限制后的过渡目标转速
     .measured_rpm = 0.0f,              // 当前测量的实际输出轴转速
     .pwm_compare = 0,                  // 当前PWM占空比比较值
     .last_pwm_cmd = 0,                 // 上次PWM命令，用于斜率限制
@@ -24,8 +24,8 @@ Motor_t motor1 = {
 
 Motor_t motor2 = {
     .last_counter_value = 0,           // 编码器上次计数值
-    .target_rpm = 50.0f,               // 目标输出轴转速 (RPM)
-    .target_rpm_slew = 50.0f,          // 经斜率限制后的过渡目标转速
+    .target_rpm = 0.0f,                 // 目标输出轴转速 (RPM)
+    .target_rpm_slew = 0.0f,           // 经斜率限制后的过渡目标转速
     .measured_rpm = 0.0f,              // 当前测量的实际输出轴转速
     .pwm_compare = 0,                  // 当前PWM占空比比较值
     .last_pwm_cmd = 0,                 // 上次PWM命令，用于斜率限制

@@ -11,6 +11,7 @@ srcDirs:
   - zf_device
   - zf_driver
   - src/motor
+  - src/balance
 virtualFolder:
   name: <virtual_root>
   files:
@@ -27,6 +28,9 @@ targets:
       defineList: []
       incList:
         - src
+        - src/motor
+        - src/balance
+        - src/IMU
         - sdk/Core
         - zf_common
         - zf_components
@@ -35,7 +39,6 @@ targets:
         - sdk/Ld
         - sdk/Peripheral
         - sdk/Startup
-        - src/motor
       libList: []
     excludeList:
       - Startup/startup_ch32v30x_D8.S
