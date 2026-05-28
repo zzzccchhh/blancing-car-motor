@@ -304,7 +304,6 @@ void TIM3_IRQHandler(void)
     if(TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
     {
         TIM_ClearITPendingBit(TIM3, TIM_IT_Update);
-        Motor_Control_ISR();
     }
 }
 
@@ -342,9 +341,8 @@ void TIM7_IRQHandler(void)
 {
     if(TIM_GetITStatus(TIM7, TIM_IT_Update) != RESET)
     {
-       TIM_ClearITPendingBit(TIM7, TIM_IT_Update );
-
-
+        TIM_ClearITPendingBit(TIM7, TIM_IT_Update);
+        Motor_Control_ISR();
     }
 }
 

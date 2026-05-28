@@ -39,27 +39,48 @@ typedef struct
     float sum;
 } AvgFilter_t;
 
-/* ===================== 全局变量声明 ===================== */
-extern volatile float target_rpm;       // 目标输出轴转速
-extern volatile float measured_rpm;     // 当前电机实际转速
-extern volatile uint16_t pwm_compare;   // 当前PWM比较值
-extern volatile uint8_t report_flag;    // 数据上报标志
+typedef struct
+{
+    /* 状态变量 */
+    volatile int16_t last_counter_value;
+    volatile float target_rpm;
+    volatile float target_rpm_slew;
+    volatile float measured_rpm;
+    volatile uint16_t pwm_compare;
+    uint16_t last_pwm_cmd;
+
+    /* PID & 滤波器 */
+    PID_t pid;
+    AvgFilter_t speed_filter;
+
+    /* 硬件配置 */
+    encoder_index_enum encoder;
+    pwm_channel_enum pwm;
+} Motor_t;
+
+/* ===================== 电机实例声明 ===================== */
+extern Motor_t motor1;  // TIM2编码器 / TIM10_CH3 PWM
+extern Motor_t motor2;  // TIM3编码器 / TIM10_CH4 PWM
+extern volatile uint8_t report_flag;  // 数据上报标志，ISR中置1
 
 /* ===================== 函数声明 ===================== */
 void Motor_Init(void);
+void Motor2_Init(void);
 void Motor_SetTargetRPM(float rpm);
 float Motor_GetMeasuredRPM(void);
+void Motor2_SetTargetRPM(float rpm);
+float Motor2_GetMeasuredRPM(void);
 
 /*
- * Motor_Control_ISR() — 电机控制中断回调，每10ms执行一次
+ * Motor_Control_ISR() — 双电机控制中断回调，每10ms执行一次
  *
- * 由 TIM3_IRQHandler 调用:
+ * 由 TIM7_IRQHandler 调用:
  *
- *   void TIM3_IRQHandler(void)
+ *   void TIM7_IRQHandler(void)
  *   {
- *       if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
+ *       if (TIM_GetITStatus(TIM7, TIM_IT_Update) != RESET)
  *       {
- *           TIM_ClearITPendingBit(TIM3, TIM_IT_Update);
+ *           TIM_ClearITPendingBit(TIM7, TIM_IT_Update);
  *           Motor_Control_ISR();
  *       }
  *   }
