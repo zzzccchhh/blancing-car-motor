@@ -39,7 +39,7 @@ Motor_t motor2 = {
         .out_max = (float)PWM_PERIOD   // 输出上限 = 7199
     },
     .speed_filter = {{0}},             // 速度平均滤波器清零
-    .encoder = TIM3_ENCOEDER,          // 编码器：TIM3 (C6/C7)
+    .encoder = TIM4_ENCOEDER,          // 编码器：TIM4 (D12/D13)
     .pwm = TIM10_PWM_MAP3_CH4_D7,     // PWM：TIM10_CH4 (D7)
 };
 
@@ -187,13 +187,13 @@ static void TIM2_Encoder_Init(void)
     encoder_clear_count(TIM2_ENCOEDER);
 }
 
-/* ===================== TIM3 正交编码器初始化 (电机2) ===================== */
-static void TIM3_Encoder_Init(void)
+/* ===================== TIM4 正交编码器初始化 (电机2) ===================== */
+static void TIM4_Encoder_Init(void)
 {
-    encoder_quad_init(TIM3_ENCOEDER,
-                    TIM3_ENCOEDER_MAP3_CH1_C6,    // CH1 = C6
-                    TIM3_ENCOEDER_MAP3_CH2_C7);   // CH2 = C7
-    encoder_clear_count(TIM3_ENCOEDER);
+    encoder_quad_init(TIM4_ENCOEDER,
+                    TIM4_ENCOEDER_MAP1_CH1_D12,   // CH1 = D12
+                    TIM4_ENCOEDER_MAP1_CH2_D13);  // CH2 = D13
+    encoder_clear_count(TIM4_ENCOEDER);
 }
 
 /* ===================== TIM10 CH3 PWM初始化 (电机1) ===================== */
@@ -245,7 +245,7 @@ void Motor_Init(void)
 void Motor2_Init(void)
 {
     Motor2_GPIO_Init();                // 配置BIN1/BIN2引脚
-    TIM3_Encoder_Init();               // 配置TIM3正交编码器
+    TIM4_Encoder_Init();               // 配置TIM4正交编码器
     TIM10_CH4_PWM_Init();              // 配置TIM10 CH4 PWM
 
     motor2.last_counter_value = 0;
