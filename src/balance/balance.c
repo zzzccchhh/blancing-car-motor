@@ -1,4 +1,5 @@
 #include "balance.h"
+#include "motor/motor.h"       // Motor_SetStandby
 
 /* ===================== 全局控制实例 ===================== */
 BalanceCtrl_t balance;
@@ -45,7 +46,7 @@ static float PID_Calc(BalancePID_t *pid, float error, float dt)
     return out;
 }
 
-/* ===================== 清零历史状态 ===================== */
+/* ===================== 清零历史状态 (不清零 IMU) ===================== */
 static void State_Reset(void)
 {
     balance.pitch_prev = 0.0f;
@@ -76,9 +77,11 @@ void BalanceControl_Init(void)
     balance.pitch_ref = 0.0f;          // 目标竖直 = 0度
     balance.max_speed = BALANCE_MAX_SPEED;
     balance.max_pitch = BALANCE_MAX_PITCH;
+    balance.recover_pitch = BALANCE_MAX_PITCH * 0.5f;  // 恢复阈值 = 最大阈值一半
     balance.integral_limit = BALANCE_INTEGRAL_LIMIT;
     balance.turn_cmd = 0.0f;
     balance.enabled = 0;
+    balance.faulted = 0;
 
     State_Reset();
 }
@@ -92,6 +95,7 @@ void BalanceControl_Enable(uint8_t en)
         State_Reset();     // 关闭时清零，防止下次开启时突变
         balance.left_target = 0.0f;
         balance.right_target = 0.0f;
+        balance.faulted = 0;
     }
 }
 
@@ -172,11 +176,32 @@ void BalanceControl_Update(float pitch, float speed_l, float speed_r)
         return;
     }
 
-    /* ---- 跌倒保护: |pitch| 超过阈值 → 停机 ---- */
+    /* ---- 跌倒保护 ---- */
     if (pitch > balance.max_pitch || pitch < -balance.max_pitch)
     {
-        BalanceControl_Enable(0);
+        Motor_SetStandby(0);           // STBY=0 硬件停机，不清零 IMU
+        State_Reset();                 // 仅清零 PID 状态
+        balance.faulted = 1;
+        balance.left_target = 0.0f;
+        balance.right_target = 0.0f;
         return;
+    }
+
+    /* ---- 跌倒恢复: pitch 回到阈值内 → 清积分恢复控制 ---- */
+    if (balance.faulted)
+    {
+        if (pitch > -balance.recover_pitch && pitch < balance.recover_pitch)
+        {
+            State_Reset();             // 清积分, 防突变
+            Motor_SetStandby(1);       // 重新使能电机
+            balance.faulted = 0;
+        }
+        else
+        {
+            balance.left_target = 0.0f;
+            balance.right_target = 0.0f;
+            return;
+        }
     }
 
     /* ---- pitch_rate 计算 (离散差分 + 一阶低通) ---- */

@@ -46,8 +46,8 @@ typedef struct
     volatile float target_rpm;
     volatile float target_rpm_slew;
     volatile float measured_rpm;
-    volatile uint16_t pwm_compare;
-    uint16_t last_pwm_cmd;
+    volatile int16_t pwm_compare;   // 有符号: 正=正转, 负=反转
+    int16_t last_pwm_cmd;           // 有符号PWM命令
 
     /* PID & 滤波器 */
     PID_t pid;
@@ -56,6 +56,9 @@ typedef struct
     /* 硬件配置 */
     encoder_index_enum encoder;
     pwm_channel_enum pwm;
+    gpio_pin_enum in1;              // 方向引脚 IN1
+    gpio_pin_enum in2;              // 方向引脚 IN2
+    uint8_t invert_encoder;         // 编码器方向取反 (1=取反, 左右电机对称安装时需对齐)
 } Motor_t;
 
 /* ===================== 电机实例声明 ===================== */
@@ -70,6 +73,7 @@ void Motor_SetTargetRPM(float rpm);
 float Motor_GetMeasuredRPM(void);
 void Motor2_SetTargetRPM(float rpm);
 float Motor2_GetMeasuredRPM(void);
+void Motor_SetStandby(uint8_t en);   // 控制 STBY 引脚 (0=停机, 1=使能)
 
 /*
  * Motor_Control_ISR() — 双电机控制中断回调，每10ms执行一次

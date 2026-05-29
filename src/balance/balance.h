@@ -9,9 +9,9 @@
 
 /* ===================== 默认PID参数 ===================== */
 /* 直立环: pitch误差 → base_speed (RPM) */
-#define BALANCE_ANGLE_KP        8.0f    // 直立环比例: pitch误差→转速
+#define BALANCE_ANGLE_KP        2.0f    // 直立环比例: pitch误差→转速
 #define BALANCE_ANGLE_KI        0.0f    // 直立环积分: 通常为0
-#define BALANCE_ANGLE_KD        0.5f    // 直立环微分: pitch_rate→转速
+#define BALANCE_ANGLE_KD        0.0f    // 直立环微分: pitch_rate→转速
 
 /* 速度环: 轮速误差 → 速度修正量 (RPM)，叠加到base_speed
  * 调试初期先关掉，只用直立环站稳
@@ -63,8 +63,10 @@ typedef struct
 
     /* 限幅 */
     float max_speed;            // 最大转速 (RPM)
-    float max_pitch;            // 最大倾角阈值 (deg)
+    float max_pitch;            // 最大倾角阈值 (deg), 超过停机
+    float recover_pitch;        // 恢复阈值 (deg), pitch回到此值内恢复控制
     float integral_limit;       // 积分限幅
+    uint8_t faulted;            // 跌倒保护触发标志
 } BalanceCtrl_t;
 
 /* ===================== 全局实例 ===================== */

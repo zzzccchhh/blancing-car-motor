@@ -14,12 +14,15 @@ Motor_t motor1 = {
         .kd = 0.5f,                    // 微分系数
         .integral = 0.0f,              // 积分累加器
         .prev_error = 0.0f,            // 上次误差，用于微分计算
-        .out_min = 0.0f,               // 输出下限 (不能反转)
+        .out_min = -(float)PWM_PERIOD,   // 输出下限，允许反向
         .out_max = (float)PWM_PERIOD   // 输出上限 = 7199
     },
     .speed_filter = {{0}},             // 速度平均滤波器清零
     .encoder = TIM2_ENCOEDER,          // 编码器：TIM2 (A0/A1)
     .pwm = TIM10_PWM_MAP3_CH3_D5,     // PWM：TIM10_CH3 (D5)
+    .in1 = E12,
+    .in2 = E14,
+    .invert_encoder = 0,            // 电机1: 编码器方向不取反
 };
 
 Motor_t motor2 = {
@@ -35,12 +38,15 @@ Motor_t motor2 = {
         .kd = 0.5f,                    // 微分系数
         .integral = 0.0f,              // 积分累加器
         .prev_error = 0.0f,            // 上次误差
-        .out_min = 0.0f,               // 输出下限
+        .out_min = -(float)PWM_PERIOD,   // 输出下限，允许反向
         .out_max = (float)PWM_PERIOD   // 输出上限 = 7199
     },
     .speed_filter = {{0}},             // 速度平均滤波器清零
     .encoder = TIM4_ENCOEDER,          // 编码器：TIM4 (D12/D13)
     .pwm = TIM10_PWM_MAP3_CH4_D7,     // PWM：TIM10_CH4 (D7)
+    .in1 = B2,          // 与电机1方向相反 (对称安装)
+    .in2 = B0,
+    .invert_encoder = 0,            // 不反转编码器
 };
 
 volatile uint8_t report_flag = 0;       // 数据上报标志，ISR中置1
@@ -100,13 +106,21 @@ static float PID_Calc(PID_t *pid, float target, float feedback, float dt)
     return out;
 }
 
-/* ===================== 单电机控制 ===================== */
+/* ===================== 单电机控制 (双向) =====================
+ * 根据 target_rpm 正负自动切换方向:
+ *   target_rpm > 0 → IN1=1, IN2=0 (正转)
+ *   target_rpm < 0 → IN1=0, IN2=1 (反转)
+ *   pwm_cmd 取绝对值写入硬件
+ */
 static void Motor_ControlSingle(Motor_t *m)
 {
     /* 编码器测速：读取当前计数，计算增量 */
     int16_t current_count = encoder_get_count(m->encoder);
     int16_t delta = current_count - m->last_counter_value;
     m->last_counter_value = current_count;
+
+    /* 编码器方向对齐: 左右电机对称安装，需要取反其中一个 */
+    if (m->invert_encoder) delta = -delta;
 
     /* 转速计算：delta * 6000 / PULSE_PER_REV = 电机轴RPM，再除以减速比得到输出轴RPM */
     float motor_rpm = (float)delta * 6000.0f / (float)PULSE_PER_REV;
@@ -137,30 +151,43 @@ static void Motor_ControlSingle(Motor_t *m)
             m->target_rpm_slew = m->target_rpm;
     }
 
-    /* PID计算 */
+    /* PID计算 (允许负输出 = 反转) */
     float pwm_out = PID_Calc(&m->pid, m->target_rpm_slew, m->measured_rpm, CONTROL_PERIOD_S);
 
-    /* 输出限幅到 [0, PWM_PERIOD] */
-    if (pwm_out < 0.0f) pwm_out = 0.0f;
+    /* 输出限幅到 [-PWM_PERIOD, PWM_PERIOD] */
     if (pwm_out > (float)PWM_PERIOD) pwm_out = (float)PWM_PERIOD;
+    if (pwm_out < -(float)PWM_PERIOD) pwm_out = -(float)PWM_PERIOD;
 
-    /* PWM斜率控制：每周期最多变化 PWM_SLEW_STEP，缓启动 */
-    uint16_t pwm_cmd = (uint16_t)pwm_out;
+    /* PWM斜率控制：有符号比较 */
+    int32_t pwm_cmd = (int32_t)pwm_out;
     if (pwm_cmd > m->last_pwm_cmd)
     {
-        if ((uint32_t)(pwm_cmd - m->last_pwm_cmd) > PWM_SLEW_STEP)
-            pwm_cmd = m->last_pwm_cmd + PWM_SLEW_STEP;
+        if ((pwm_cmd - m->last_pwm_cmd) > (int32_t)PWM_SLEW_STEP)
+            pwm_cmd = m->last_pwm_cmd + (int32_t)PWM_SLEW_STEP;
     }
     else
     {
-        if ((uint32_t)(m->last_pwm_cmd - pwm_cmd) > PWM_SLEW_STEP)
-            pwm_cmd = m->last_pwm_cmd - PWM_SLEW_STEP;
+        if ((m->last_pwm_cmd - pwm_cmd) > (int32_t)PWM_SLEW_STEP)
+            pwm_cmd = m->last_pwm_cmd - (int32_t)PWM_SLEW_STEP;
     }
 
-    m->last_pwm_cmd = pwm_cmd;
-    m->pwm_compare = pwm_cmd;
-    /* 将 [0..PWM_PERIOD] 映射到 [0..10000] 千分比写入PWM */
-    pwm_set_duty(m->pwm, pwm_cmd * 10000 / PWM_PERIOD);
+    m->last_pwm_cmd = (int16_t)pwm_cmd;  // 存储有符号值, 供下周期斜率比较
+
+    /* 方向控制 + 取绝对值写PWM */
+    if (pwm_cmd >= 0)
+    {
+        gpio_set_level(m->in1, GPIO_HIGH);   // 正转
+        gpio_set_level(m->in2, GPIO_LOW);
+    }
+    else
+    {
+        gpio_set_level(m->in1, GPIO_LOW);    // 反转
+        gpio_set_level(m->in2, GPIO_HIGH);
+        pwm_cmd = -pwm_cmd;                  // 取绝对值写入PWM
+    }
+
+    m->pwm_compare = (int16_t)pwm_cmd;       // 正值: 仅记录绝对值
+    pwm_set_duty(m->pwm, (uint16_t)pwm_cmd * 10000 / PWM_PERIOD);
 }
 
 /* ===================== 电机1 GPIO初始化 ===================== */
@@ -174,8 +201,8 @@ static void Motor_GPIO_Init(void)
 /* ===================== 电机2 GPIO初始化 ===================== */
 static void Motor2_GPIO_Init(void)
 {
-    gpio_init(B0, GPO, GPIO_HIGH, GPO_PUSH_PULL);    // BIN1 = HIGH
-    gpio_init(B2, GPO, GPIO_LOW, GPO_PUSH_PULL);     // BIN2 = LOW (正转)
+    gpio_init(B2, GPO, GPIO_HIGH, GPO_PUSH_PULL);    // in2 (原BIN1) = HIGH, pwm_cmd>0时输出
+    gpio_init(B0, GPO, GPIO_LOW, GPO_PUSH_PULL);     // in1 (原BIN2) = LOW, pwm_cmd>0时输出
 }
 
 /* ===================== TIM2 正交编码器初始化 (电机1) ===================== */
@@ -277,6 +304,15 @@ float Motor_GetMeasuredRPM(void)
 float Motor2_GetMeasuredRPM(void)
 {
     return motor2.measured_rpm;
+}
+
+/* ===================== STBY控制 (0=停机, 1=使能) ===================== */
+void Motor_SetStandby(uint8_t en)
+{
+    if (en)
+        gpio_set_level(E10, GPIO_HIGH);   // 使能电机驱动
+    else
+        gpio_set_level(E10, GPIO_LOW);    // 停机 (所有电机停止)
 }
 
 /* ===================== 电机控制中断回调 =====================
